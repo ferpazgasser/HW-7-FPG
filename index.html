@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Branch-and-Bound Explorer</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="solver.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <p class="course">FOUNDATIONS OF OPTIMIZATION / HW7</p>
+    <h1>Branch-and-Bound Explorer</h1>
+    <p>Follow each LP bound, branch, and pruning decision on the way to an integer optimum.</p>
+  </header>
+  <div class="overview">
+    <section>
+      <h2>Problem formulation</h2>
+      <p class="math"><strong>Maximize</strong> z = 8x₁ + 11x₂</p>
+      <p class="math">5x₁ + 7x₂ ≤ 40<br>4x₁ + 2x₂ ≤ 24<br>x₁, x₂ ≥ 0 and integer</p>
+    </section>
+    <section>
+      <h2>LP relaxation</h2>
+      <p>Allow x₁ and x₂ to be continuous and keep the same inequalities.</p>
+      <p id="relaxation" class="value"></p>
+    </section>
+    <section aria-live="polite">
+      <h2 id="result-title">Incumbent</h2>
+      <p id="result" class="value"></p>
+      <p id="count"></p>
+    </section>
+  </div>
+  <div class="controls">
+    <button id="step" class="primary">Next step</button>
+    <button id="finish">Run to completion</button>
+    <button id="reset">Reset</button>
+    <span id="progress" role="status"></span>
+  </div>
+  <div class="workspace">
+    <section>
+      <h2>Search tree</h2>
+      <p class="hint">Select any node to inspect it. Search uses depth-first order and explores the ≤ branch first.</p>
+      <ul id="tree" class="tree"></ul>
+    </section>
+    <section id="details" aria-live="polite"></section>
+  </div>
+</main>
+</body>
+</html>
